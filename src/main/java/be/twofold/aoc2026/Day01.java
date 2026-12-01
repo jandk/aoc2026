@@ -33,7 +33,8 @@ final class Day01 {
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
                 .entrySet().stream()
                 .sorted(comparator)
+                .map(Map.Entry::getKey)
                 .limit(3)
-                .reduce(1, (product, entry) -> product * entry.getKey(), (a, b) -> a * b);
+                .reduce(1, (a, b) -> a * b);
     }
 }
